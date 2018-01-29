@@ -148,10 +148,11 @@
 
    Create a new Supervisor configuration file:
 
-   sudo vim /etc/supervisor/conf.d/Collaboration-System.conf
+   Collaboration-System.conf in /etc/supervisor/conf.d/
 
-
-   /etc/supervisor/conf.d/Collaboration-System.conf
+   cd /etc/supervisor/conf.d/
+     
+   vi Collaboration-System.conf
 
   [program:Collaboration-System]
    command= /home/collaboration/tester/bin/gunicorn_start
