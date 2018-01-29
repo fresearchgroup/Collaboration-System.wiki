@@ -247,6 +247,7 @@
 
 26. Steps to be followed to update the application
     
+    
     ssh collaboration@10.129.26.148
     cd Collaboration-System
     git pull origin master
