@@ -95,33 +95,33 @@
     sudo vi bin/gunicorn_start
 
 
-   #! bin/bash
+    #! bin/bash
 
-   NAME="Collaboration-System"
-   DIR=/home/collaboration/tester/Collaboration-System
-   USER=collaboration
-   GROUP=collaboration
-   WORKERS=3
-   BIND=unix:/home/collaboration/tester/run/gunicorn.sock
-   DJANGO_SETTINGS_MODULE=CollaborationSystem.settings
-   DJANGO_WSGI_MODULE=CollaborationSystem.wsgi
-   LOG_LEVEL=error
+    NAME="Collaboration-System"
+    DIR=/home/collaboration/tester/Collaboration-System
+    USER=collaboration
+    GROUP=collaboration
+    WORKERS=3
+    BIND=unix:/home/collaboration/tester/run/gunicorn.sock
+    DJANGO_SETTINGS_MODULE=CollaborationSystem.settings
+    DJANGO_WSGI_MODULE=CollaborationSystem.wsgi
+    LOG_LEVEL=error
 
-   cd $DIR
-   source ../bin/activate
+    cd $DIR
+    source ../bin/activate
 
-   export DJANGO_SETTINGS_MODULE=$DJANGO_SETTINGS_MODULE
-   export PYTHONPATH=$PYTHONPATH
-   echo $PYTHONPATH
+    export DJANGO_SETTINGS_MODULE=$DJANGO_SETTINGS_MODULE
+    export PYTHONPATH=$PYTHONPATH
+    echo $PYTHONPATH
 
-   exec ../bin/gunicorn ${DJANGO_WSGI_MODULE}:application \
-   --name $NAME \
-   --workers $WORKERS \
-   --user=$USER \
-   --group=$GROUP \
-   --bind=$BIND \
-   --log-level=$LOG_LEVEL \
-   --log-file=-
+    exec ../bin/gunicorn ${DJANGO_WSGI_MODULE}:application \
+    --name $NAME \
+    --workers $WORKERS \
+    --user=$USER \
+    --group=$GROUP \
+    --bind=$BIND \
+    --log-level=$LOG_LEVEL \
+    --log-file=-
 
 
 
@@ -136,11 +136,11 @@
 
 19. Configure Supervisor
 
-   Now what we want to do is configure Supervisor to take care of running the gunicorn server.
+    Now what we want to do is configure Supervisor to take care of running the gunicorn server.
 
-   First let’s create a folder named logs inside the virtualenv:
+    First let’s create a folder named logs inside the virtualenv:
 
-   mkdir logs in /home/collaboration/tester
+    mkdir logs in /home/collaboration/tester
 
    Create a file to be used to log the application errors:
 
