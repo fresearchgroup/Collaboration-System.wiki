@@ -8,8 +8,8 @@ sudo apt-get update
 sudo apt-get -y upgrade
 
 
-2. Install mysql and dependencies
-     sudo apt-get mysql server
+2.Install mysql and dependencies
+ sudo apt-get mysql server
 
 3. install nginx
    
@@ -34,7 +34,6 @@ sudo apt-get -y upgrade
 The Django application will be deployed inside a Python Virtualenv,
 
 sudo apt-get install python3 python3-pip virtualenvwrapper
-
 
 
 6.Create user and database in mysql
