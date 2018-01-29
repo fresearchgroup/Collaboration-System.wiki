@@ -1,21 +1,20 @@
-Installations
+# Installations
 
-Installing the Server Dependencies for Collaborative Communities project
+# Installing the Server Dependencies for Collaborative Communities project
 
 1.First thing let’s upgrade the packages:
 
 sudo apt-get update
 sudo apt-get -y upgrade
 
-
 2.Install mysql and dependencies
- sudo apt-get mysql server
+sudo apt-get mysql server
 
-3. install nginx
+3. Install nginx
    
-  sudo apt-get -y install nginx
+sudo apt-get -y install nginx
 
-4.install supervisor
+4. Install supervisor
 
   Supervisor will start the application server and manage it in case of server crash or restart:
 
@@ -25,7 +24,6 @@ sudo apt-get -y upgrade
 
   sudo systemctl enable supervisor
   
-
   sudo systemctl start supervisor
 
 
@@ -51,15 +49,12 @@ sudo adduser community sudo
 
 9. su - collaboration
 
-
 10. Configure the Python3 Virtualenv 
 
 mkvirtualenv --python=/usr/bin/python3 tester
 
-
-
 11. clone the code repository to virtual environment 
-,the commandprompt will show like below
+,the command prompt will show like below
 
  (tester) collaboration@edx:~/tester$ 
 
