@@ -8,19 +8,20 @@ sudo apt-get update
 sudo apt-get -y upgrade
 
 2.Install mysql and dependencies
+
 sudo apt-get mysql server
 
-3. Install nginx
+3.Install nginx
    
 sudo apt-get -y install nginx
 
-4. Install supervisor
+4.Install supervisor
 
   Supervisor will start the application server and manage it in case of server crash or restart:
 
   sudo apt-get -y install supervisor
 
-  Enable and start the Supervisor:
+ Enable and start the Supervisor:
 
   sudo systemctl enable supervisor
   
