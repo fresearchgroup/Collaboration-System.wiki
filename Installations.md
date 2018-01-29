@@ -84,15 +84,15 @@
 
 18. Configure gunicorn
 
-   First install Gunicorn inside the virtualenv:
+    First install Gunicorn inside the virtualenv:
 
-   pip3 install gunicorn
+    pip3 install gunicorn
 
-   Create a file named gunicorn_start inside the bin/ folder:
+    Create a file named gunicorn_start inside the bin/ folder:
 
-   cd /home/collaboration/tester/
+    cd /home/collaboration/tester/
 
-   sudo vi bin/gunicorn_start
+    sudo vi bin/gunicorn_start
 
 
    #! bin/bash
