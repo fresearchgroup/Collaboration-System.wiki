@@ -192,5 +192,55 @@ sudo supervisorctl restart Collaboration-System
 Add a new configuration file named Collaboration System inside /etc/nginx/sites-available/:
 sudo vim /etc/nginx/sites-available/Collaboration-System
 
+upstream app_server {
+    server unix:/home/collaboration/tester/run/gunicorn.sock fail_timeout=0;
+}
+
+server {
+    listen 8000;
+
+    # add here the ip address of your server
+    # or a domain pointing to that ip (like example.com or www.example.com)
+    server_name 10.129.26.148;
+
+    keepalive_timeout 5;
+    client_max_body_size 4G;
+
+    access_log /home/collaboration/tester/logs/nginx-access.log;
+    error_log /home/collaboration/tester/logs/nginx-error.log;
+
+    location /static/ {
+        alias /home/collaboration/tester/Collaboration-System/static/;
+    }
+
+    location /media/ {
+       alias /home/collaboration/tester/Collaboration-System/media;
+    }
 
 
+
+    # checks for static file, if not found proxy to app
+    location / {
+        try_files $uri @proxy_to_app;
+    }
+
+    location @proxy_to_app {
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header Host $http_host;
+      proxy_redirect off;
+      proxy_pass http://app_server;
+    }
+}
+
+21.    Create a symbolic link to the sites-enabled dir:
+
+    
+sudo ln -s /etc/nginx/sites-available/Collaboration-System /etc/nginx/sites-enabled/Collaboration-System
+
+22. Remove NGINX default website:
+
+sudo rm /etc/nginx/sites-enabled/default
+23  Restart NGINX:
+
+sudo service nginx restart
+ 
