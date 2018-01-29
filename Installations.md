@@ -188,8 +188,9 @@ Now you can control your application using Supervisor. If you want to update the
 
 sudo supervisorctl restart Collaboration-System
 
- 
-
+ 20. Configure NGINX
+Add a new configuration file named Collaboration System inside /etc/nginx/sites-available/:
+sudo vim /etc/nginx/sites-available/Collaboration-System
 
 
 
