@@ -239,7 +239,23 @@ sudo ln -s /etc/nginx/sites-available/Collaboration-System /etc/nginx/sites-enab
 22. Remove NGINX default website:
 
 sudo rm /etc/nginx/sites-enabled/default
-23  Restart NGINX:
+23. Restart NGINX:
 
 sudo service nginx restart
  
+24. Now open the browser and check the application is working at 10.129.26.148:8000.
+
+25.  A final test is to reboot the machine and see if everything restarts automatically:
+
+  sudo reboot
+
+26. Steps to be followed to update the application
+    ssh collaboration@10.129.26.148
+   
+    cd Collaboration-System
+    git pull origin master
+    python3 manage.py collectstatic
+    python3 manage.py migrate
+    sudo supervisorctl restart Collaboration-System
+    exit
+
