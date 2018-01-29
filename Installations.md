@@ -2,20 +2,20 @@
 
 # Installing the Server Dependencies for Collaborative Communities project
 
-1.First thing let’s upgrade the packages:
+1. First thing let’s upgrade the packages:
 
 sudo apt-get update
 sudo apt-get -y upgrade
 
-2.Install mysql and dependencies
+2. Install mysql and dependencies
 
 sudo apt-get mysql server
 
-3.Install nginx
+3. Install nginx
    
 sudo apt-get -y install nginx
 
-4.Install supervisor
+4. Install supervisor
 
   Supervisor will start the application server and manage it in case of server crash or restart:
 
@@ -35,16 +35,16 @@ The Django application will be deployed inside a Python Virtualenv,
 sudo apt-get install python3 python3-pip virtualenvwrapper
 
 
-6.Create user and database in mysql
+6. Create user and database in mysql
 
 create user 'collabaoration' identified by 'password';
 create database collaboration;
 
-7.Create a new user
+7. Create a new user
 
 sudo adduser collaboration
 
-8.Add the user to the list of sudoers:
+8. Add the user to the list of sudoers:
 
 sudo adduser community sudo
 
@@ -54,7 +54,7 @@ sudo adduser community sudo
 
 mkvirtualenv --python=/usr/bin/python3 tester
 
-11. clone the code repository to virtual environment 
+11. Clone the code repository to virtual environment 
 ,the command prompt will show like below
 
  (tester) collaboration@edx:~/tester$ 
@@ -65,7 +65,7 @@ mkvirtualenv --python=/usr/bin/python3 tester
 
  pip3 install -r requirements.txt
 
-13. create the database settings as per project documentation), install django and other modules using the project documentation.
+13. Create the database settings as per project documentation), install django and other modules using the project documentation.
 
         my.cnf
 
@@ -192,8 +192,7 @@ sudo vim /etc/nginx/sites-available/Collaboration-System
 
 upstream app_server {
     server unix:/home/collaboration/tester/run/gunicorn.sock fail_timeout=0;
-}
-
+    }
 server {
     listen 8000;
 
@@ -214,8 +213,6 @@ server {
     location /media/ {
        alias /home/collaboration/tester/Collaboration-System/media;
     }
-
-
 
     # checks for static file, if not found proxy to app
     location / {
@@ -240,11 +237,11 @@ sudo ln -s /etc/nginx/sites-available/Collaboration-System /etc/nginx/sites-enab
 sudo rm /etc/nginx/sites-enabled/default
 23. Restart NGINX:
 
-sudo service nginx restart
+ sudo service nginx restart
  
 24. Now open the browser and check the application is working at 10.129.26.148:8000.
 
-25.  A final test is to reboot the machine and see if everything restarts automatically:
+25. A final test is to reboot the machine and see if everything restarts automatically:
 
   sudo reboot
 
