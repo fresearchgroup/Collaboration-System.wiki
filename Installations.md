@@ -65,7 +65,8 @@
 
     pip3 install -r requirements.txt
 
-13. Create the database settings as per project documentation), install django and other modules using the project documentation.
+13. Create the database settings as per project documentation), install django and other modules using the 
+    project documentation.
 
      my.cnf
 
@@ -123,15 +124,13 @@
     --log-level=$LOG_LEVEL \
     --log-file=-
 
+    Make the gunicorn_start file is executable:
 
+    chmod u+x bin/gunicorn_start
 
-   Make the gunicorn_start file is executable:
+    Create a directory named run in /home/collaboration/tester for the unix socket file:
 
-   chmod u+x bin/gunicorn_start
-
-   Create a directory named run in /home/collaboration/tester for the unix socket file:
-
-   mkdir run
+    mkdir run
 
 
 19. Configure Supervisor
@@ -142,26 +141,26 @@
 
     mkdir logs in /home/collaboration/tester
 
-   Create a file to be used to log the application errors:
+    Create a file to be used to log the application errors:
 
-   touch logs/gunicorn-error.log
+    touch logs/gunicorn-error.log
 
-   Create a new Supervisor configuration file:
+    Create a new Supervisor configuration file:
 
-   Collaboration-System.conf in /etc/supervisor/conf.d/
+    Collaboration-System.conf in /etc/supervisor/conf.d/
 
-   cd /etc/supervisor/conf.d/
+    cd /etc/supervisor/conf.d/
      
-   vi Collaboration-System.conf
+    vi Collaboration-System.conf
 
-  [program:Collaboration-System]
-   command= /home/collaboration/tester/bin/gunicorn_start
-   user=root
-   autostart=true
-   autorestart=true
+    [program:Collaboration-System]
+    command= /home/collaboration/tester/bin/gunicorn_start
+    user=root
+    autostart=true
+    autorestart=true
 
-   redirect_stderr=true
-   stdout_logfile=/home/collaboration/tester/logs/gunicorn-error.log
+    redirect_stderr=true
+    stdout_logfile=/home/collaboration/tester/logs/gunicorn-error.log
 
 
     Reread Supervisor configuration files and make the new program available:
@@ -185,9 +184,9 @@
 
  20. Configure NGINX
 
-    Add a new configuration file named Collaboration System inside /etc/nginx/sites-available/:
+     Add a new configuration file named Collaboration System inside /etc/nginx/sites-available/:
 
-    sudo vim /etc/nginx/sites-available/Collaboration-System
+     sudo vim /etc/nginx/sites-available/Collaboration-System
 
 
 
@@ -196,7 +195,6 @@
     }
     server {
     listen 8000;
-
     # add here the ip address of your server
     # or a domain pointing to that ip (like example.com or www.example.com)
     server_name 10.129.26.148;
