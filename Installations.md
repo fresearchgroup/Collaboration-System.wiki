@@ -194,7 +194,7 @@
     server unix:/home/collaboration/tester/run/gunicorn.sock fail_timeout=0;
     }
     server {
-    listen 8000;
+    listen 80;
     # add here the ip address of your server
     # or a domain pointing to that ip (like example.com or www.example.com)
     server_name 10.129.26.148;
@@ -210,7 +210,7 @@
     }
 
     location /media/ {
-       alias /home/collaboration/tester/Collaboration-System/media;
+       alias /home/collaboration/tester/Collaboration-System/media/;
     }
 
     # checks for static file, if not found proxy to app
@@ -239,7 +239,7 @@
 
     sudo service nginx restart
  
-24. Now open the browser and check the application is working at 10.129.26.148:8000.
+24. Now open the browser and check the application is working at 10.129.26.148.
 
 25. A final test is to reboot the machine and see if everything restarts automatically:
 
