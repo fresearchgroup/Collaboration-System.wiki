@@ -4,71 +4,92 @@
 
 1. First thing let’s upgrade the packages:
 
+```
    sudo apt-get update
    sudo apt-get -y upgrade
-
+```
 
 2. Install nginx
    
+```
    sudo apt-get -y install nginx
+```
 
 3. Install supervisor
 
    Supervisor will start the application server and manage it in case of server crash or restart:
 
+```
    sudo apt-get -y install supervisor
-
+```
    Enable and start the Supervisor:
 
+```
    sudo systemctl enable supervisor
-  
    sudo systemctl start supervisor
-
+```
 
 4. Python Virtualenv
 
    The Django application will be deployed inside a Python Virtualenv,
 
+```
    sudo apt-get install python3 python3-pip virtualenvwrapper
-
+```
 
 5. Create a new user
 
+```
    sudo adduser collaboration
+```
 
 6. Add the user to the list of sudoers:
 
+```
    sudo adduser community sudo
+```
 
-7. su - collaboration
+7. `su - collaboration`
 
 8. Configure the Python3 Virtualenv 
 
+```
     mkvirtualenv --python=/usr/bin/python3 tester
+```
 
 9. Clone the code repository to virtual environment 
     ,the command prompt will show like below
 
     (tester) collaboration@edx:~/tester$ 
 
+```
     git clone https://github.com/fresearchgroup/Collaboration-System.git
+```
 
 10. cd project directory
 
+```
     pip3 install -r requirements.txt
+```
 
 11. Create the database settings as per project documentation), install django and other modules using the 
     project documentation.
 
+```
      my.cnf
+```
 
 12. Migrate the database
 
+```
     python3 manage.py migrate
+```
 
 13. Collect the static files
 
+```
     python3 manage.py collectstatic
+```
 
 14. Add vm's ip address to allowed hosts in the settings.py of project
 
@@ -79,15 +100,14 @@
 
     First install Gunicorn inside the virtualenv:
 
-    pip3 install gunicorn
+    `pip3 install gunicorn`
 
     Create a file named gunicorn_start inside the bin/ folder:
 
-    cd /home/collaboration/tester/
+    `cd /home/collaboration/tester/`
+    `sudo vi bin/gunicorn_start`
 
-    sudo vi bin/gunicorn_start
-
-
+```
     #! bin/bash
 
     NAME="Collaboration-System"
@@ -115,15 +135,20 @@
     --bind=$BIND \
     --log-level=$LOG_LEVEL \
     --log-file=-
+```
 
-    Make the gunicorn_start file is executable:
+Make the gunicorn_start file is executable:
 
+```
     chmod u+x bin/gunicorn_start
+```
 
-    Create a directory named run in /home/collaboration/tester for the unix socket file:
+Create a directory named run in /home/collaboration/tester for the unix socket file:
 
+```
     mkdir run
 
+```
 
 17. Configure Supervisor
 
@@ -131,20 +156,23 @@
 
     First let’s create a folder named logs inside the virtualenv:
 
-    mkdir logs in /home/collaboration/tester
+    `mkdir logs in /home/collaboration/tester`
 
     Create a file to be used to log the application errors:
 
-    touch logs/gunicorn-error.log
+    `touch logs/gunicorn-error.log`
 
     Create a new Supervisor configuration file:
 
     Collaboration-System.conf in /etc/supervisor/conf.d/
 
-    cd /etc/supervisor/conf.d/
-     
-    vi Collaboration-System.conf
 
+    `cd /etc/supervisor/conf.d/`
+     
+    `vi Collaboration-System.conf`
+
+
+```
     [program:Collaboration-System]
     command= /home/collaboration/tester/bin/gunicorn_start
     user=root
@@ -153,35 +181,42 @@
 
     redirect_stderr=true
     stdout_logfile=/home/collaboration/tester/logs/gunicorn-error.log
+```
+    
+Reread Supervisor configuration files and make the new program available:
 
-
-    Reread Supervisor configuration files and make the new program available:
-
+```
     sudo supervisorctl reread
     sudo supervisorctl update
+```
+    
+Check the status:
 
-    Check the status:
-
+```
     sudo supervisorctl status Collaboration-System
+```
 
-    it should give like this
+It should give like this
 
+```
      Collaboration-System             RUNNING   pid 5200, uptime 0:00:09
+```
 
+Now you can control your application using Supervisor. If you want to update the source code of your application with a new version, you can pull the code from GitHub and then restart the process:
 
-     Now you can control your application using Supervisor. If you want to update the source code of your 
-     application with a new version, you can pull the code from GitHub and then restart the process:
-
+```
      sudo supervisorctl restart Collaboration-System
+```
 
  18. Configure NGINX
 
      Add a new configuration file named Collaboration System inside /etc/nginx/sites-available/:
 
+```
      sudo vim /etc/nginx/sites-available/Collaboration-System
+```
 
-
-
+```
     upstream app_server {
     server unix:/home/collaboration/tester/run/gunicorn.sock fail_timeout=0;
     }
@@ -217,29 +252,37 @@
       proxy_pass http://app_server;
     }
 }
+```
 
 19. Create a symbolic link to the sites-enabled dir:
 
-    
+```    
     sudo ln -s /etc/nginx/sites-available/Collaboration-System /etc/nginx/sites-enabled/Collaboration-System
+```
 
 20. Remove NGINX default website:
 
+```
     sudo rm /etc/nginx/sites-enabled/default
+```
 
 21. Restart NGINX:
 
+```
     sudo service nginx restart
- 
+```
+
 22. Now open the browser and check the application is working at 10.129.26.148.
 
 23. A final test is to reboot the machine and see if everything restarts automatically:
 
+```
     sudo reboot
+```
 
 24. Steps to be followed to update the application
     
-     
+```     
      ssh collaboration@10.129.26.148
 
      cd Collaboration-System
@@ -253,4 +296,4 @@
      sudo supervisorctl restart Collaboration-System
 
      exit
-
+```
