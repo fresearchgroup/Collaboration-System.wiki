@@ -7,15 +7,12 @@
    sudo apt-get update
    sudo apt-get -y upgrade
 
-2. Install mysql and dependencies
 
-   sudo apt-get mysql server
-
-3. Install nginx
+2. Install nginx
    
    sudo apt-get -y install nginx
 
-4. Install supervisor
+3. Install supervisor
 
    Supervisor will start the application server and manage it in case of server crash or restart:
 
@@ -28,62 +25,57 @@
    sudo systemctl start supervisor
 
 
-5. Python Virtualenv
+4. Python Virtualenv
 
    The Django application will be deployed inside a Python Virtualenv,
 
    sudo apt-get install python3 python3-pip virtualenvwrapper
 
 
-6. Create user and database in mysql
-
-   create user 'collabaoration' identified by 'password';
-   create database collaboration;
-
-7. Create a new user
+5. Create a new user
 
    sudo adduser collaboration
 
-8. Add the user to the list of sudoers:
+6. Add the user to the list of sudoers:
 
    sudo adduser community sudo
 
-9. su - collaboration
+7. su - collaboration
 
-10. Configure the Python3 Virtualenv 
+8. Configure the Python3 Virtualenv 
 
     mkvirtualenv --python=/usr/bin/python3 tester
 
-11. Clone the code repository to virtual environment 
+9. Clone the code repository to virtual environment 
     ,the command prompt will show like below
 
     (tester) collaboration@edx:~/tester$ 
 
     git clone https://github.com/fresearchgroup/Collaboration-System.git
 
-12. cd project directory
+10. cd project directory
 
     pip3 install -r requirements.txt
 
-13. Create the database settings as per project documentation), install django and other modules using the 
+11. Create the database settings as per project documentation), install django and other modules using the 
     project documentation.
 
      my.cnf
 
-14. Migrate the database
+12. Migrate the database
 
     python3 manage.py migrate
 
-15. Collect the static files
+13. Collect the static files
 
     python3 manage.py collectstatic
 
-16. Add vm's ip address to allowed hosts in the settings.py of project
+14. Add vm's ip address to allowed hosts in the settings.py of project
 
-17. Check whether the project is running at ipaddress:8000 of vm
+15. Check whether the project is running at ipaddress:8000 of vm
 
 
-18. Configure gunicorn
+16. Configure gunicorn
 
     First install Gunicorn inside the virtualenv:
 
@@ -133,7 +125,7 @@
     mkdir run
 
 
-19. Configure Supervisor
+17. Configure Supervisor
 
     Now what we want to do is configure Supervisor to take care of running the gunicorn server.
 
@@ -182,7 +174,7 @@
 
      sudo supervisorctl restart Collaboration-System
 
- 20. Configure NGINX
+ 18. Configure NGINX
 
      Add a new configuration file named Collaboration System inside /etc/nginx/sites-available/:
 
@@ -226,27 +218,26 @@
     }
 }
 
-21. Create a symbolic link to the sites-enabled dir:
+19. Create a symbolic link to the sites-enabled dir:
 
     
     sudo ln -s /etc/nginx/sites-available/Collaboration-System /etc/nginx/sites-enabled/Collaboration-System
 
-22. Remove NGINX default website:
+20. Remove NGINX default website:
 
     sudo rm /etc/nginx/sites-enabled/default
 
-23. Restart NGINX:
+21. Restart NGINX:
 
     sudo service nginx restart
  
-24. Now open the browser and check the application is working at 10.129.26.148.
+22. Now open the browser and check the application is working at 10.129.26.148.
 
-25. A final test is to reboot the machine and see if everything restarts automatically:
+23. A final test is to reboot the machine and see if everything restarts automatically:
 
     sudo reboot
 
-26. Steps to be followed to update the application
-    
+24. Steps to be followed to update the application
     
     ssh collaboration@10.129.26.148
     cd Collaboration-System
