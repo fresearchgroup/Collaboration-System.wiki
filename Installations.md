@@ -105,6 +105,7 @@
     Create a file named gunicorn_start inside the bin/ folder:
 
     `cd /home/collaboration/tester/`
+
     `sudo vi bin/gunicorn_start`
 
 ```
