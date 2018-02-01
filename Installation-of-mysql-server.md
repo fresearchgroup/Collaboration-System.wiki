@@ -17,5 +17,6 @@
 
 5. Create the database collaboration.
 
-   mysql> create database iimbx;
+   mysql> create database collaboration;
+ 
    mysql> exit;
