@@ -286,6 +286,10 @@ Now you can control your application using Supervisor. If you want to update the
 ```     
      ssh collaboration@10.129.26.148
 
+     cd tester
+     
+     workon tester
+      
      cd Collaboration-System
 
      git pull origin master
