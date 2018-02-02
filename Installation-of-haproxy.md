@@ -34,3 +34,9 @@
         server vm1 10.129.26.148:80 check
         server vm2 10.129.26.188:80 check
 ``` 
+
+5. Restart and test haproxy
+
+``` 
+   sudo /etc/init.d/haproxy restart
+```
