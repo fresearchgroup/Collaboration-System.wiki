@@ -10,7 +10,7 @@
 
 3. Go to  /etc/mysql/mysql/conf.d/mysqld.cnf
    
-   Set bind-address=0.0.0.0
+   Set bind-address = 0.0.0.0
 
 4. Access mysql using mysql -u root -p
    enter the password
