@@ -40,3 +40,16 @@
 ``` 
    sudo /etc/init.d/haproxy restart
 ```
+  Open the browser and check the url which haproxy is installed
+```
+   http://10.129.26.119
+
+```
+6. Check access log for haproxy in both vms  
+   
+```
+   sudo vi /home/collaboration/tester/logs/nginx-access.log(in 10.129.26.148)
+   or
+   sudo vi /home/edx/logs/nginx-access.log
+
+```
