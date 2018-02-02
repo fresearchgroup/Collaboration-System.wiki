@@ -22,7 +22,9 @@
    mysql> exit;
 
 6. Provide permissions to remote nodes or external users -
+
    Execute the following commands .
+
    mysql -u root -p
 
    mysql> use collaboration;
