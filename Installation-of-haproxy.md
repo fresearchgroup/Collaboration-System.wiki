@@ -50,6 +50,6 @@
 ```
    sudo vi /home/collaboration/tester/logs/nginx-access.log(in 10.129.26.148)
    or
-   sudo vi /home/edx/logs/nginx-access.log
+   sudo vi /home/edx/logs/nginx-access.log(10.129.26.188)
 
 ```
