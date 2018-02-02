@@ -20,14 +20,15 @@
    sudo vi /etc/haproxy/haproxy.cfg
 ```
    Add the following lines at the end of file
+
 ```
-   #frontend haproxy_in
-frontend http_front
+        #frontend haproxy_in
+        frontend http_front
         bind *:80
         default_backend http_back
 
-#backend haproxy_http
-backend http_back
+        #backend haproxy_http
+        backend http_back
         balance roundrobin
         mode http
         server vm1 10.129.26.148:80 check
