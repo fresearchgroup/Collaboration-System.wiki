@@ -32,6 +32,14 @@
 
 ```
   sudo apt-get install mysql-server
+  After installing mysql  
+  Access mysql using mysql -u root -p enter the password
+
+  Create the database collaboration.
+
+   mysql> create database collaboration;
+ 
+   mysql> exit;
    
 ```   
 
