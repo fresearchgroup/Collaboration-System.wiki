@@ -28,6 +28,11 @@
    sudo systemctl enable supervisor
    sudo systemctl start supervisor
 ```
+4. Install mysql server
+
+```sudo apt-get mysql server
+   
+```   
 
 4. Python Virtualenv
 
