@@ -87,25 +87,25 @@
      
 ```
 
-12. Migrate the database
+13. Migrate the database
 
 ```
     python3 manage.py migrate
 ```
 
-13. Collect the static files
+14. Collect the static files
   
 ``` 
     Create a static directory in /home/collaboration/static within virtual environment
     python3 manage.py collectstatic
 ```
 
-14. Add vm's ip address to allowed hosts in the settings.py of project
+15. Add vm's ip address to allowed hosts in the settings.py of project
 
-15. Check whether the project is running at ipaddress:8000 of vm
+16. Check whether the project is running at ipaddress:8000 of vm
 
 
-16. Configure gunicorn
+17. Configure gunicorn
 
     First install Gunicorn inside the virtualenv:
 
@@ -160,7 +160,7 @@ Create a directory named run in /home/collaboration/tester for the unix socket f
 
 ```
 
-17. Configure Supervisor
+18. Configure Supervisor
 
     Now what we want to do is configure Supervisor to take care of running the gunicorn server.
 
@@ -218,7 +218,7 @@ Now you can control your application using Supervisor. If you want to update the
      sudo supervisorctl restart Collaboration-System
 ```
 
- 18. Configure NGINX
+ 19. Configure NGINX
 
      Add a new configuration file named Collaboration System inside /etc/nginx/sites-available/:
 
@@ -264,33 +264,33 @@ Now you can control your application using Supervisor. If you want to update the
 }
 ```
 
-19. Create a symbolic link to the sites-enabled dir:
+20. Create a symbolic link to the sites-enabled dir:
 
 ```    
     sudo ln -s /etc/nginx/sites-available/Collaboration-System /etc/nginx/sites-enabled/Collaboration-System
 ```
 
-20. Remove NGINX default website:
+21. Remove NGINX default website:
 
 ```
     sudo rm /etc/nginx/sites-enabled/default
 ```
 
-21. Restart NGINX:
+22. Restart NGINX:
 
 ```
     sudo service nginx restart
 ```
 
-22. Now open the browser and check the application is working at 10.129.26.148.
+23. Now open the browser and check the application is working at 10.129.26.148.
 
-23. A final test is to reboot the machine and see if everything restarts automatically:
+24. A final test is to reboot the machine and see if everything restarts automatically:
 
 ```
     sudo reboot
 ```
 
-24. Steps to be followed to update the application
+25. Steps to be followed to update the application
     
 ```     
      ssh collaboration@10.129.26.148
