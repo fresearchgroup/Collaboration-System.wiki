@@ -46,7 +46,7 @@
 6. Add the user to the list of sudoers:
 
 ```
-   sudo adduser community sudo
+   sudo adduser collaboration sudo
 ```
 
 7. `su - collaboration`
