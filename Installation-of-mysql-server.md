@@ -9,7 +9,7 @@
 2. Install mysql and dependencies
 
 ```
-   sudo apt-get mysql server
+   sudo apt-get install mysql-server
 ```
 
 3. Go to  /etc/mysql/mysql/conf.d/mysqld.cnf
