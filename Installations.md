@@ -82,7 +82,8 @@
     project documentation.
 
 ```
-     my.cnf
+     sudo vi etc/mysql/my.cnf
+     
 ```
 
 12. Migrate the database
