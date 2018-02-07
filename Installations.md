@@ -96,7 +96,8 @@
 14. Collect the static files
   
 ``` 
-    Create a static directory in /home/collaboration/static within virtual environment
+    Create a static directory in /home/collaboration/static 
+    mkdir /home/collaboration/static  
     python3 manage.py collectstatic
 ```
 
