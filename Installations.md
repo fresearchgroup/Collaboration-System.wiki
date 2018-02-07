@@ -31,11 +31,11 @@
 4. Install mysql server
 
 ```
-  sudo apt-get mysql-server
+  sudo apt-get install mysql-server
    
 ```   
 
-4. Python Virtualenv
+5. Python Virtualenv
 
    The Django application will be deployed inside a Python Virtualenv,
 
@@ -43,27 +43,27 @@
    sudo apt-get install python3 python3-pip virtualenvwrapper
 ```
 
-5. Create a new user
+6. Create a new user
 
 ```
    sudo adduser collaboration
 ```
 
-6. Add the user to the list of sudoers:
+7. Add the user to the list of sudoers:
 
 ```
    sudo adduser collaboration sudo
 ```
 
-7. `su - collaboration`
+8. `su - collaboration`
 
-8. Configure the Python3 Virtualenv 
+9. Configure the Python3 Virtualenv 
 
 ```
     mkvirtualenv --python=/usr/bin/python3 tester
 ```
 
-9. Clone the code repository to virtual environment 
+10. Clone the code repository to virtual environment 
     ,the command prompt will show like below
 
     (tester) collaboration@edx:~/tester$ 
@@ -72,13 +72,14 @@
     git clone https://github.com/fresearchgroup/Collaboration-System.git
 ```
 
-10. cd project directory
+11. cd project directory
 
-``` (tester) collaboration@edx:~/tester$
+```
+    (tester) collaboration@edx:~/tester$ cd Collaboration-System
     pip3 install -r requirements.txt
 ```
 
-11. Create the database settings as per project documentation), install django and other modules using the 
+12. Create the database settings as per project documentation), install django and other modules using the 
     project documentation.
 
 ```
