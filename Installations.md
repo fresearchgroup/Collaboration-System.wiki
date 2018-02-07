@@ -30,7 +30,8 @@
 ```
 4. Install mysql server
 
-```sudo apt-get mysql server
+```
+  sudo apt-get mysql server
    
 ```   
 
