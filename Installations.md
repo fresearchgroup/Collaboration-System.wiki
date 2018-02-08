@@ -131,7 +131,7 @@
 
     `sudo vi bin/gunicorn_start`
 
-```
+    ```
     #! bin/bash
 
     NAME="Collaboration-System"
@@ -159,7 +159,7 @@
     --bind=$BIND \
     --log-level=$LOG_LEVEL \
     --log-file=-
-```
+    ```
 
 Make the gunicorn_start file is executable:
 
