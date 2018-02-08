@@ -87,8 +87,8 @@
     pip3 install -r requirements.txt
 ```
 
-12. Create the database settings as per project documentation), install django and other modules using the 
-    project documentation.
+12. Create the database settings as per project documentation, install django and other modules using the 
+    project documentation.(step 1-4 only)
 
 ```
      sudo vi etc/mysql/my.cnf
@@ -104,12 +104,14 @@
 14. Collect the static files
   
 ``` 
-    Create a static directory in /home/collaboration/static 
-    mkdir /home/collaboration/static  
+    Create a static directory in /home/collaboration 
+    mkdir /home/collaboration/static
+    Add STATIC_ROOT="/home/collaboration/static/" in settings.py of Collaboration System.  
     python3 manage.py collectstatic
+    
 ```
 
-15. Add vm's ip address to allowed hosts in the settings.py of project
+15. Add vm's ip address to allowed hosts in the settings.py of project,do the step 8 of project documentation.
 
 16. Check whether the project is running at ipaddress:8000 of vm
 
