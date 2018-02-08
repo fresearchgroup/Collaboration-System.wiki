@@ -76,7 +76,8 @@
 
     (tester) collaboration@edx:~/tester$ 
 
-``` Check the virtual environment directory created on your system .Go to the directory 
+``` 
+    Check the virtual environment directory created on your system .Go to the directory 
     like : cd /tester
     Run the command workon tester to work on this environment. 
     git clone https://github.com/fresearchgroup/Collaboration-System.git
